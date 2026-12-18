@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+target/
+**/target/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+coverage/
+
+# Database files
+*.mv.db
+*.lock.db
+*.sql
+*.bak
+*.mv.db.bak*
+
+# Backup folders
+backups/
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #0b0b0d;
+  color: #ededf0;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* ASG admin visual layer — Pretty-inspired surfaces, gradients and spacing.
+   This layer changes presentation only; application state and handlers remain in React. */
+.asg-shell {
+  --asg-bg: #0b0b0d;
+  --asg-panel: #131316;
+  --asg-panel-raised: #19191e;
+  --asg-border: rgba(255,255,255,.085);
+  --asg-muted: #92929d;
+  --asg-text: #f1f1f4;
+  --asg-accent: #c8a94b;
+  background: var(--asg-bg) !important;
+  color: var(--asg-text) !important;
+}
+.asg-shell aside { background: var(--asg-panel) !important; }
+.asg-sidebar-body { background: var(--asg-panel) !important; border-color: var(--asg-border) !important; }
+.asg-shell [class*="bg-white"], .asg-shell [class*="bg-gray-50"], .asg-shell [class*="bg-gray-100"] {
+  background-color: var(--asg-panel) !important;
+}
+.asg-shell [class*="border-gray-100"], .asg-shell [class*="border-gray-200"],
+.asg-shell [class*="border-gray-300"] { border-color: var(--asg-border) !important; }
+.asg-shell [class*="text-gray-900"], .asg-shell [class*="text-gray-800"],
+.asg-shell [class*="text-gray-700"] { color: #ededf0 !important; }
+.asg-shell [class*="text-gray-600"], .asg-shell [class*="text-gray-500"],
+.asg-shell [class*="text-gray-400"] { color: var(--asg-muted) !important; }
+.asg-shell input, .asg-shell select, .asg-shell textarea {
+  color: #f4f4f6 !important;
+  background: #101014 !important;
+  border-color: rgba(255,255,255,.13) !important;
+}
+.asg-shell input::placeholder, .asg-shell textarea::placeholder { color: #696975 !important; }
+.asg-shell input:focus, .asg-shell select:focus, .asg-shell textarea:focus {
+  border-color: rgba(200,169,75,.75) !important;
+  box-shadow: 0 0 0 3px rgba(200,169,75,.13) !important;
+  outline: none;
+}
+.asg-shell button:not([class*="bg-gradient"]), .asg-shell a[class*="border"] {
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.asg-shell button:hover { border-color: rgba(200,169,75,.35); }
+.asg-shell nav a[aria-current="page"] {
+  background: linear-gradient(105deg, rgba(200,169,75,.18), rgba(200,169,75,.055)) !important;
+  color: #f2d98e !important;
+  border-color: rgba(200,169,75,.28) !important;
+  box-shadow: inset 2px 0 0 #c8a94b !important;
+}
+.asg-shell nav a:not([aria-current="page"]):hover { background: rgba(255,255,255,.045) !important; }
+.asg-topbar {
+  background: rgba(15,15,18,.88) !important;
+  border-color: var(--asg-border) !important;
+  backdrop-filter: blur(18px);
+}
+.asg-main-content {
+  background: radial-gradient(ellipse at 50% -25%, rgba(200,169,75,.075), transparent 55%), var(--asg-bg);
+  isolation: isolate;
+  position: relative;
+}
+.asg-main-content::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/admin-dashboard-watermark.jpg') center / cover no-repeat;
+  content: '';
+  opacity: .24;
+  pointer-events: none;
+}
+.asg-shell .asg-main-content [class*="bg-white"],
+.asg-shell .asg-main-content [class*="bg-gray-50"],
+.asg-shell .asg-main-content [class*="bg-gray-100"] {
+  background-color: rgba(19,19,22,.55) !important;
+  backdrop-filter: blur(2px);
+}
+.asg-shell .asg-main-content .asg-dashboard-panel-gold {
+  background-color: rgba(119,91,24,.4) !important;
+  border-color: rgba(231,217,167,.4) !important;
+  backdrop-filter: blur(2px);
+}
+.asg-shell .asg-main-content table thead {
+  background: rgba(25,25,30,.74) !important;
+  backdrop-filter: blur(2px);
+}
+.asg-shell [class*="rounded-2xl"], .asg-shell [class*="rounded-xl"] { border-radius: 15px; }
+.asg-shell [class*="shadow-sm"], .asg-shell [class*="shadow-md"] { box-shadow: 0 12px 35px rgba(0,0,0,.18) !important; }
+.asg-shell [class*="bg-gradient-to-r"], .asg-shell [class*="bg-gradient-to-br"] {
+  box-shadow: 0 7px 22px rgba(181,143,34,.15);
+}
+.asg-shell table thead { background: #19191e !important; }
+.asg-shell table tbody tr { border-color: var(--asg-border) !important; }
+.asg-shell table tbody tr:hover { background: rgba(255,255,255,.025) !important; }
+.asg-shell svg { flex-shrink: 0; }
+
+.asg-login-page {
+  color: #f1f1f4 !important;
+  background-color: #0b0b0d !important;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(200,169,75,.16), transparent 52%), radial-gradient(ellipse at 100% 100%, rgba(111,85,170,.08), transparent 45%) !important;
+  isolation: isolate;
+  position: relative;
+}
+.asg-login-page::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/admin-login-watermark.jpg') center / cover no-repeat;
+  content: '';
+  opacity: .22;
+  pointer-events: none;
+}
+.asg-login-page [class*="text-gray-900"] { color: #f1f1f4 !important; }
+.asg-login-page [class*="text-gray-600"], .asg-login-page [class*="text-gray-500"], .asg-login-page [class*="text-gray-400"] { color: #9a9aa5 !important; }
+.asg-login-page input { background: #101014 !important; color: #f4f4f6 !important; border-color: rgba(255,255,255,.13) !important; }
+.asg-login-page input::placeholder { color: #696975 !important; }
+.asg-login-page input:focus { border-color: #c8a94b !important; box-shadow: 0 0 0 3px rgba(200,169,75,.14) !important; outline: none; }
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #0b0b0d; }
+::-webkit-scrollbar-thumb { background: #33333b; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #555560; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
